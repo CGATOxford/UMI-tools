@@ -167,9 +167,11 @@ def main(argv=None):
             "To output a bam you must include --output-bam option")
 
     in_format = U.determine_format(in_name, options.in_sam, options.in_format)
+    options.in_format = in_format
+
     infile = U.open_input_alignments(in_name, in_format, options)
 
-    if options.output_bam or options.in_format:
+    if options.output_bam:
         out_name, out_format, sorted_out_name, sorted_out_format = U.output_names_and_formats(
             options.stdout,
             options.out_sam,

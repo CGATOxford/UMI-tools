@@ -217,6 +217,8 @@ def main(argv=None):
         raise ValueError("Input on standard in not currently supported")
 
     in_format = U.determine_format(in_name, options.in_sam, options.in_format)
+    options.in_format = in_format
+    
     out_name, out_format, sorted_out_name, sorted_out_format = U.output_names_and_formats(
         options.stdout,
         options.out_sam,
