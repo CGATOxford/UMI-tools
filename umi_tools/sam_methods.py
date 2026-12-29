@@ -167,9 +167,9 @@ class get_bundles:
         
         if options.in_format == "sam" and \
             (not options.per_gene or options.whole_contig):
-            self.check_sort = False
-        else:
             self.check_sort = True
+        else:
+            self.check_sort = False
             
         self.contig_metacontig = {}
         if self.metacontig_contig:
@@ -329,6 +329,8 @@ class get_bundles:
             # enforce sort, so must be checked
             if self.check_sort and read.reference_name == self.current_chr and read.pos < sort_check_pos:
                 raise ValueError("Input SAM file not sorted")
+            sort_check_pos = read.pos
+
 
             if read.is_read2:
                 if self.return_read2:
