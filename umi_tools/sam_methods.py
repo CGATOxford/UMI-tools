@@ -164,7 +164,13 @@ class get_bundles:
         self.return_unmapped = return_unmapped
         self.return_read2 = return_read2
         self.metacontig_contig = metacontig_contig
-
+        
+        if options.in_format == "sam" and \
+            (not options.per_gene or options.whole_contig):
+            self.check_sort = False
+        else:
+            self.check_sort = True
+            
         self.contig_metacontig = {}
         if self.metacontig_contig:
             for metacontig in metacontig_contig:
@@ -315,7 +321,14 @@ class get_bundles:
 
     def __call__(self, inreads):
 
+        sort_check_pos = -1
+
         for read in inreads:
+
+            # BAM and CRAM input enforce sort order as index is needed. SAM input does not
+            # enforce sort, so must be checked
+            if self.check_sort and read.reference_name == self.current_chr and read.pos < sort_check_pos:
+                raise ValueError("Input SAM file not sorted")
 
             if read.is_read2:
                 if self.return_read2:
