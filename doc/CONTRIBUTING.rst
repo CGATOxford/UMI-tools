@@ -2,7 +2,7 @@
 Contributing to UMI-tools
 ==========================
 
-While the original version of UMI-tools was primarily created by two developers - Ian Sudbery and Tom Smith, the current code contains contributinos from 37 contributors (as of 31st December 2026). It’s people being willing to engage with the project that has kept UMI-tools functional over the years.  
+While the original version of UMI-tools was primarily created by two developers - Ian Sudbery and Tom Smith, the current code contains contributions from 37 contributors (as of 31st December 2026). It’s people being willing to engage with the project that has kept UMI-tools functional over the years.  
 
 We welcome contributions to UMI-tools that **fix problems, improve performance, extend functionality, or add documentation**. 
 
@@ -23,7 +23,7 @@ Code Style
 
 We follow the **PEP 8** Python style guide, with a few minor exceptions. 
 
-We use **flake8f** to enforce our code style and linting standards. Before submitting a PR, please ensure your code is properly formatted and passes all linting rules by running ``flake8`` locally (see the testing section below).
+We use **flake8** to enforce our code style and linting standards. Before submitting a PR, please ensure your code is properly formatted and passes all linting rules by running ``flake8`` locally (see the testing section below).
 
 ---
 
@@ -44,9 +44,9 @@ UMI-tools is widely used in production pipelines. Therefore, **we will not accep
 Language
 ========
 
-UMI-tools is a Python tool, and (with the exception of the Cython extension) is highly likely to stay that way for the near term future. This is a considered decision that allows us to stay full on top of all the details of how UMI-tools functions. While modern AI tools allow rewrites in other lanuages, we are not confident enough in other lanuages to be sure we understand all the details of the code. Rewrites of UMI-tools in other lanuages do already exist, and we direct you to seek out and contribute to them if that is your interest. 
+UMI-tools is a Python tool, and (with the exception of the Cython extension) is highly likely to stay that way for the near term future. This is a considered decision that allows us to stay full on top of all the details of how UMI-tools functions. While modern AI tools allow rewrites in other languages, we are not confident enough in other languages to be sure we understand all the details of the code. Rewrites of UMI-tools in other languages do already exist, and we direct you to seek out and contribute to them if that is your interest. 
 
-If you wish to contribute a C-extension, please write it in Cython, and provide a good argument for why the performance benefit outweights the additional maintinance burden. 
+If you wish to contribute a C-extension, please write it in Cython, and provide a good argument for why the performance benefit outweighs the additional maintinance burden. 
 
 ---
 
@@ -136,7 +136,7 @@ Make sure all tests pass before pushing your code!
 Including new tests
 ===================
 
-We use a regression test style tests in the repository. The `tests` directory includes input and output files for the tests. The tests themselves are specified in the `tests/tests.yml` file. This lists the inputs passed as `stdin`, the output file names (use `[stdout]` for standard out), the references to compare them to, and the `umi_tools` command to run. If you need to specify input files in the command other than the standard in, you can use `<DIR>` to specify the path to the tests directory. You can also specify if the standard out should be sorted before comparison to the reference. 
+We use a regression test style tests in the repository. The `tests` directory includes input and output files for the tests. The tests themselves are specified in the `tests/tests.yaml` file. This lists the inputs passed as `stdin`, the output file names (use `[stdout]` for standard out), the references to compare them to, and the `umi_tools` command to run. If you need to specify input files in the command other than the standard in, you can use `<DIR>` to specify the path to the tests directory. You can also specify if the standard out should be sorted before comparison to the reference. 
 
 We use this style of test as it makes debugging test failures easier. 
 

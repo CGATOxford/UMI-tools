@@ -38,7 +38,7 @@ or grab a zip of the `latest release`_ from github and unpack
 If these options don't work, see below.
 
 Conda or Mamba package manager
-----------------------
+------------------------------
 
 This is the easiest way to install ``UMI-tools`` if you are already using
 either anaconda python or miniconda/minimamba: all depedencies, whether they be
