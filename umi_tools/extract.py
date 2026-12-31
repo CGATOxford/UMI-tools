@@ -152,7 +152,7 @@ import umi_tools.extract_methods as extract_methods
 import umi_tools.whitelist_methods as whitelist_methods
 
 # add the generic docstring text
-__doc__ = __doc__ + Documentation.GENERIC_DOCSTRING_WE
+__doc__ = __doc__ + Documentation.GENERIC_DOCSTRING_WE + Documentation.EXTRACT_FASTQ_OUTPUT
 usage = '''
 extract - Extract UMI from fastq
 

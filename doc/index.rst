@@ -41,6 +41,7 @@ UMI-tools was published in `Genome Research <http://genome.cshlp.org/content/ear
    API
    common_options
    release_notes
+   CONTRIBUTING
 
 Tools
 -----

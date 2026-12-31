@@ -29,7 +29,7 @@ or::
     $ pip install umi_tools
 
 or grab a zip of the `latest release`_ from github and unpack
-(replace `0.5.5` with version number; replace ``wget`` with ``curl -O`` for OS X)::
+(replace `1.1.6` with version number; replace ``wget`` with ``curl -O`` for OS X)::
 
     $ unzip 1.1.6.zip
     $ cd UMI-tools-1.1.6
@@ -37,7 +37,7 @@ or grab a zip of the `latest release`_ from github and unpack
 
 If these options don't work, see below.
 
-Conda package manager
+Conda or Mamba package manager
 ----------------------
 
 This is the easiest way to install ``UMI-tools`` if you are already using
@@ -304,8 +304,8 @@ Getting further help
 If you are still having trouble with installation, contact us by by
 creating an issue on our `github issues page`_.
 
-.. _about conda here: http://conda.pydata.org/docs/intro.html
-.. _conda installation instructions here: http://conda.pydata.org/docs/installation.html
+.. _about conda here: https://conda.org/learn
+.. _conda installation instructions here: https://conda-forge.org/download/
 .. _developer download page: https://developer.apple.com/downloads/index.action#
 .. _latest release: https://github.com/CGATOxford/UMI-tools/releases/latest
 .. _master branch: https://github.com/CGATOxford/UMI-tools/archive/master.zip
