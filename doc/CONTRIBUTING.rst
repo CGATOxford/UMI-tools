@@ -23,7 +23,7 @@ Code Style
 
 We follow the **PEP 8** Python style guide, with a few minor exceptions. 
 
-We use **ruff** to enforce our code style and linting standards. Before submitting a PR, please ensure your code is properly formatted and passes all linting rules by running ``ruff`` locally (see the testing section below).
+We use **flake8f** to enforce our code style and linting standards. Before submitting a PR, please ensure your code is properly formatted and passes all linting rules by running ``flake8`` locally (see the testing section below).
 
 ---
 
@@ -136,7 +136,7 @@ Make sure all tests pass before pushing your code!
 Including new tests
 ===================
 
-We use a regression test style tests in the repository. The `tests` directory includes input and output files for the tests. The tests themselves are specified in the `tests\tests.yml` file. This lists the inputs passed as `stdin`, the output file names (use `[stdout]` for standard out), the references to compare them to, and the `umi_tools` command to run. If you need to specify input files in the command other than the standard in, you can use `<DIR>` to specify the path to the tests directory. You can also specify if the standard out should be sorted before comparison to the reference. 
+We use a regression test style tests in the repository. The `tests` directory includes input and output files for the tests. The tests themselves are specified in the `tests/tests.yml` file. This lists the inputs passed as `stdin`, the output file names (use `[stdout]` for standard out), the references to compare them to, and the `umi_tools` command to run. If you need to specify input files in the command other than the standard in, you can use `<DIR>` to specify the path to the tests directory. You can also specify if the standard out should be sorted before comparison to the reference. 
 
 We use this style of test as it makes debugging test failures easier. 
 
