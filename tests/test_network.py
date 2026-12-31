@@ -117,7 +117,7 @@ def get_bundles(reads, whole_contig):
         get_umi_method="read_id", per_cell=False, umi_sep="_", paired=False,
         chimeric_pairs="use", subset=None, mapping_quality=0, ignore_umi=False,
         per_gene=False, whole_contig=whole_contig, soft_clip_threshold=4,
-        read_length=False, spliced=False, ignore_tlen=False,
+        read_length=False, spliced=False, ignore_tlen=False, in_format="bam",
         detection_method=None)
     bundler = sam_methods.get_bundles(options)
     n_buffered = []
