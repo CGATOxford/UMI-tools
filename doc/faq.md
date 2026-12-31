@@ -87,19 +87,19 @@
     Some protocols will result in your barcodes/UMIs being containing in one of the index reads, rather than read1 or read2, and your sequencing provider will provide you with three files. In order to tag read1 and read2 with the barcodes/UMIs from this thrid file (which I'll call `indexs.fq.gz`), the best thing to do is run `extract` twice. On both runs provide `indexes.gq.gz` as read1, and then provide `read1.fq.gz` to `--read2-in` on the first run and `read2.fq.gz` on the second run. Keeping the read2 output. E.g.
 
         umi_tools extract \
-            --bc-pattern=NNNNNNNN
-            --stdin=indexes.fq.gz
-            --read2-in=read1.fq.gz
-            --read2-stdout 
-            --stdout=read1_processed.fq.gz
+            --bc-pattern=NNNNNNNN \
+            --stdin=indexes.fq.gz \
+            --read2-in=read1.fq.gz \
+            --read2-stdout \
+            --stdout=read1_processed.fq.gz \
             -L extract.log;
 
          umi_tools extract \
-            --bc-pattern=NNNNNNNN
-            --stdin=indexes.fq.gz
-            --read2-in=read2.fq.gz
-            --read2-stdout
-            --stdout=read2_processed.fq.gz
-            -L extract.log
+            --bc-pattern=NNNNNNNN \
+            --stdin=indexes.fq.gz \
+            --read2-in=read2.fq.gz \
+            --read2-stdout \
+            --stdout=read2_processed.fq.gz \
+            -L extract.log;
 
 &nbsp

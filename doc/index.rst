@@ -166,8 +166,8 @@ To get help on a specific [COMMAND] run
 
 Dependencies
 ------------
-umi_tools is dependent on `numpy`, `pandas`, `scipy`, `cython`, `pysam`,
-`future`, `regex` and `matplotlib`
+umi_tools is dependent on `numpy`, `pandas`, `scipy`, `pysam`,
+`future`, `regex`, `matplotlib` and `pybktree`
 
 Indices and tables
 ==================

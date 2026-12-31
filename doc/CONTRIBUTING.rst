@@ -106,11 +106,11 @@ To ensure everything works as expected, **contributors should always run the tes
 1. Prerequisites
 ----------------
 
-To run the local test suite and style checks, you will need to install ``pytest``, ``pyyaml``, and ``ruff``. You can install them via pip or conda/mamba:
+To run the local test suite and style checks, you will need to install ``pytest``, ``pyyaml``, and ``flake8``. You can install them via pip or conda/mamba:
 
 .. code-block:: bash
 
-   pip install pytest pyyaml ruff
+   pip install pytest pyyaml flake8 pep8
 
 2. Running the Tests
 --------------------
@@ -127,16 +127,16 @@ You can execute the functional tests and style checks using the following comman
 
   .. code-block:: bash
 
-     ruff check
+     pytest tests/test_style.py
 
-Make sure all tests pass and ``ruff`` reports no issues before pushing your code!
+Make sure all tests pass before pushing your code!
 
 ---
 
 Including new tests
 ===================
 
-We use a regression test style tests in the repository. The `tests` directory includes input and output files for the tests. The tests themselves are specified in the tests.yml file. This lists the inputs passed as `stdin`, the output file names (use `[stdout]` for standard out), the references to compare them to, and the `umi_tools` command to run. If you need to specify input files in the command other than the standard in, you can use `<DIR>` to specify the path to the tests directory. You can also specify if the standard out should be sorted before comparison to the reference. 
+We use a regression test style tests in the repository. The `tests` directory includes input and output files for the tests. The tests themselves are specified in the `tests\tests.yml` file. This lists the inputs passed as `stdin`, the output file names (use `[stdout]` for standard out), the references to compare them to, and the `umi_tools` command to run. If you need to specify input files in the command other than the standard in, you can use `<DIR>` to specify the path to the tests directory. You can also specify if the standard out should be sorted before comparison to the reference. 
 
 We use this style of test as it makes debugging test failures easier. 
 
