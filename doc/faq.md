@@ -90,4 +90,16 @@
             --bc-pattern=NNNNNNNN
             --stdin=indexes.fq.gz
             --read2-in=read1.fq.gz
-            --read2
+            --read2-stdout 
+            --stdout=read1_processed.fq.gz
+            -L extract.log;
+
+         umi_tools extract \
+            --bc-pattern=NNNNNNNN
+            --stdin=indexes.fq.gz
+            --read2-in=read2.fq.gz
+            --read2-stdout
+            --stdout=read2_processed.fq.gz
+            -L extract.log
+
+&nbsp
