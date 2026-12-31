@@ -398,10 +398,11 @@ def main(argv=None):
         agg_df.to_csv(options.stats + "_per_umi.tsv", sep="\t")
 
         # bin distances into integer bins
-        max_ed = int(max(map(max, [pre_cluster_stats,
-                                   post_cluster_stats,
-                                   pre_cluster_stats_null,
-                                   post_cluster_stats_null])))
+        # (the lists are all empty if no reads were deduplicated)
+        max_ed = int(max(pre_cluster_stats +
+                         post_cluster_stats +
+                         pre_cluster_stats_null +
+                         post_cluster_stats_null, default=-1))
 
         cluster_bins = range(-1, int(max_ed) + 2)
 

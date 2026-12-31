@@ -221,7 +221,10 @@ class random_read_generator:
         self.prob = self.umis_counter.values()
         sum_prob = sum(self.prob)
         self.prob = [float(x) / sum_prob for x in self.prob]
-        self.refill_random()
+
+        # nothing to sample from if there were no reads
+        if self.umis:
+            self.refill_random()
 
     def getUmis(self, n):
         ''' return n umis from the random_umis atr.'''
