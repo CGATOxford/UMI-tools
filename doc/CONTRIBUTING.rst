@@ -127,7 +127,7 @@ You can execute the functional tests and style checks using the following comman
 
   .. code-block:: bash
 
-     pytest tests/test_style.py
+     flake8 . --count --select=E9,F63,F7,F82 --show-source --statistics
 
 Make sure all tests pass before pushing your code!
 
