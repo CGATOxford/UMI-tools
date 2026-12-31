@@ -127,7 +127,23 @@ Barcode extraction
        rest of the read name
 '''
 
+EXTRACT_FASTQ_OUTPUT='''
 
+Fastq Output
+------------
+
+""""""""""""""""""""
+``--read2-out``
+""""""""""""""""""""
+       Fastq file to send processed reads from `--read2-in` to. 
+
+""""""""""""""""""""
+``--read2-stdout``
+""""""""""""""""""""
+       Send the output of reads from `--read2-in` to standard out,
+       discarding the output from processing reads on the standard in.
+
+'''
 # generic docstring for group/dedup/count/count_tab
 GENERIC_DOCSTRING_GDC = '''
 

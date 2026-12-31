@@ -80,3 +80,26 @@
 - **Can I extract barcodes from just read2?**
 
     Yes, you can use --read2-only with `umi_tools extract` & `whitelist`. Previously, we had been recommending users achieve this by simply swapping the read1 and read2 input files around. That's still a viable approach. 
+
+&nbsp
+- **How can I extract barcodes/UMIs from a third file, alongside pair-end reads**
+
+    Some protocols will result in your barcodes/UMIs being containing in one of the index reads, rather than read1 or read2, and your sequencing provider will provide you with three files. In order to tag read1 and read2 with the barcodes/UMIs from this third file (which I'll call `indexes.fq.gz`), the best thing to do is run `extract` twice. On both runs provide `indexes.fq.gz` as read1, and then provide `read1.fq.gz` to `--read2-in` on the first run and `read2.fq.gz` on the second run. Keeping the read2 output. E.g.
+
+        umi_tools extract \
+            --bc-pattern=NNNNNNNN \
+            --stdin=indexes.fq.gz \
+            --read2-in=read1.fq.gz \
+            --read2-stdout \
+            --stdout=read1_processed.fq.gz \
+            -L extract.log;
+
+         umi_tools extract \
+            --bc-pattern=NNNNNNNN \
+            --stdin=indexes.fq.gz \
+            --read2-in=read2.fq.gz \
+            --read2-stdout \
+            --stdout=read2_processed.fq.gz \
+            -L extract.log;
+
+&nbsp;

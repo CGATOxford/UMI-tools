@@ -41,6 +41,7 @@ UMI-tools was published in `Genome Research <http://genome.cshlp.org/content/ear
    API
    common_options
    release_notes
+   CONTRIBUTING
 
 Tools
 -----
@@ -165,8 +166,8 @@ To get help on a specific [COMMAND] run
 
 Dependencies
 ------------
-umi_tools is dependent on `numpy`, `pandas`, `scipy`, `cython`, `pysam`,
-`future`, `regex` and `matplotlib`
+umi_tools is dependent on `numpy`, `pandas`, `scipy`, `pysam`,
+`future`, `regex`, `matplotlib` and `pybktree`
 
 Indices and tables
 ==================
