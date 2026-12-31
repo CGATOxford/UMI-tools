@@ -308,6 +308,8 @@ class get_bundles:
 
         else:
 
+            # last_pos is where we last output, not the previous read, so that
+            # bundles are also output where there are no gaps in the coverage
             if (self.start > (self.last_pos+1000) or
                 self.current_chr != self.last_chr):
 
@@ -510,7 +512,8 @@ class get_bundles:
                         if p in self.read_counts:
                             del self.read_counts[p]
 
-                self.last_pos = self.start
+                    self.last_pos = self.start
+
                 self.last_chr = self.current_chr
 
                 if self.options.read_length:

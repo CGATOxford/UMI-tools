@@ -1,11 +1,15 @@
-"""Regression tests for neighbour enumeration and adjacency clustering."""
+"""Regression tests for neighbour enumeration, adjacency clustering and
+read bundling."""
 
 import itertools
 import random
+from types import SimpleNamespace
 
+import pysam
 import pytest
 
 from umi_tools import network
+from umi_tools import sam_methods
 
 
 def original_neighbours(umis, substr_idx):
@@ -92,3 +96,46 @@ def test_adjacency_cover(size, shape):
         clusterer = network.UMIClusterer("adjacency")
         assert clusterer._get_best_min_account(nodes, graph, counts) == \
             original_min_account(clusterer, nodes, graph, counts)
+
+
+def make_reads(n_reads, spacing):
+    """Coordinate sorted reads on one contig, with no gaps in the coverage."""
+    header = pysam.AlignmentHeader.from_references(["chr1"], [10**6])
+    for i in range(n_reads):
+        read = pysam.AlignedSegment(header)
+        read.query_name = "read%i_%s" % (i, "ACGT"[i % 4] * 5)
+        read.query_sequence = "A" * 50
+        read.reference_id = 0
+        # two reads per position
+        read.reference_start = 100 + (i // 2) * spacing
+        read.cigarstring = "50M"
+        yield read
+
+
+def get_bundles(reads, whole_contig):
+    options = SimpleNamespace(
+        get_umi_method="read_id", per_cell=False, umi_sep="_", paired=False,
+        chimeric_pairs="use", subset=None, mapping_quality=0, ignore_umi=False,
+        per_gene=False, whole_contig=whole_contig, soft_clip_threshold=4,
+        read_length=False, spliced=False, ignore_tlen=False,
+        detection_method=None)
+    bundler = sam_methods.get_bundles(options)
+    n_buffered = []
+    bundles = []
+    for bundle, key, _ in bundler(reads):
+        n_buffered.append(len(bundler.reads_dict))
+        bundles.append((key, {umi: (x["read"].query_name, x["count"])
+                              for umi, x in bundle.items()}))
+    return bundles, max(n_buffered)
+
+
+def test_bundles_are_output_without_a_coverage_gap():
+    random.seed(1)
+    expected, all_positions = get_bundles(make_reads(8000, 10), True)
+    random.seed(1)
+    actual, max_buffered = get_bundles(make_reads(8000, 10), False)
+
+    assert actual == expected
+    assert all_positions == 4000
+    # 1000bp either side of the last output, at one position per 10bp
+    assert max_buffered < 250

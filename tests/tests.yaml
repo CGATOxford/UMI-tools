@@ -339,36 +339,42 @@ group_unsorted:
       options: group -L test.log --out-sam --random-seed=123456789 --method=directional --no-sort-output --output-bam
 
 group_paired_discard_chimeric:
+       sort: True
        stdin: paired.bam
        outputs: [stdout]
        references: [paired_group_discard_chimeras.sam]
        options: group -L test.log --out-sam --random-seed=123456789 --method=directional --paired --no-sort-output --output-bam --chimeric-pairs=discard
 
 group_paired_output_chimeric:
+       sort: True
        stdin: paired.bam
        outputs: [stdout]
        references: [paired_group_output_chimeras.sam]
        options: group -L test.log --out-sam --random-seed=123456789 --method=directional --paired --no-sort-output --output-bam --chimeric-pairs=output
 
 group_paired_use_chimeric:
+       sort: True
        stdin: paired.bam
        outputs: [stdout]
        references: [paired_group_use_chimeras.sam]
        options: group -L test.log --out-sam --random-seed=123456789 --method=directional --paired --no-sort-output --output-bam --chimeric-pairs=use
 
 group_paired_discard_unmapped:
+      sort: True
       stdin: paired.bam
       outputs: [stdout]
       references: [paired_group_discard_unmapped.sam]
       options: group -L test.log --out-sam --random-seed=123456789 --method=directional --paired --no-sort-output --output-bam --unmapped=discard
 
 group_paired_output_unmapped:
+      sort: True
       stdin: paired.bam
       outputs: [stdout]
       references: [paired_group_output_unmapped.sam]
       options: group -L test.log --out-sam --random-seed=123456789 --method=directional --no-sort-output --output-bam --unmapped=output
 
 group_paired_use_unmapped:
+      sort: True
       stdin: paired.bam
       outputs: [stdout]
       references: [paired_group_use_unmapped.sam]
